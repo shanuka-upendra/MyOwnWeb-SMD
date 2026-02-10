@@ -1,0 +1,53 @@
+.main-footer {
+  background-color: rgba(44, 62, 80, 0.9); /* Matches your navbar */
+  color: white;
+  padding: 40px 8% 20px;
+  margin-top: 50px;
+  /* Ensures the footer itself stays centered in the viewport */
+  display: flex;
+  flex-direction: column;
+  align-items: center; 
+}
+
+.footer-content {
+  display: grid;
+  /* Centering the grid content */
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  justify-items: center; 
+  text-align: center;
+  width: 100%;
+  max-width: 1200px; /* Keeps the content from spreading too wide */
+  gap: 40px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  padding-bottom: 30px;
+}
+
+.footer-logo h3 span {
+  color: #00e5ff; /* Your bright cyan color */
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+  /* Centers the list items inside the column */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.footer-links a {
+  color: #bdc3c7;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.footer-links a:hover {
+  color: #00e5ff;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 20px;
+  font-size: 0.9rem;
+  color: #7f8c8d;
+}
