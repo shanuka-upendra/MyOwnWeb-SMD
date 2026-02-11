@@ -1,53 +1,82 @@
+/* footer.component.css */
 .main-footer {
-  background-color: rgba(44, 62, 80, 0.9); /* Matches your navbar */
-  color: white;
-  padding: 40px 8% 20px;
+  background-color: #24243d;
+  border-top: 4px solid #00fff2; /* Cyan top border to contrast the pink nav border */
+  padding: 3rem 1rem 1.5rem;
+  font-family: 'Courier New', Courier, monospace;
+  color: #ffffff;
+  box-shadow: 0px -5px 15px rgba(0, 255, 242, 0.2);
   margin-top: 50px;
-  /* Ensures the footer itself stays centered in the viewport */
-  display: flex;
-  flex-direction: column;
-  align-items: center; 
 }
 
 .footer-content {
-  display: grid;
-  /* Centering the grid content */
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  justify-items: center; 
-  text-align: center;
-  width: 100%;
-  max-width: 1200px; /* Keeps the content from spreading too wide */
-  gap: 40px;
-  border-bottom: 1px solid rgba(255,255,255,0.1);
-  padding-bottom: 30px;
-}
-
-.footer-logo h3 span {
-  color: #00e5ff; /* Your bright cyan color */
-}
-
-.footer-links ul {
-  list-style: none;
-  padding: 0;
-  /* Centers the list items inside the column */
+  max-width: 1100px;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
-}
-
-.footer-links a {
-  color: #bdc3c7;
-  text-decoration: none;
-  transition: 0.3s;
-}
-
-.footer-links a:hover {
-  color: #00e5ff;
-}
-
-.footer-bottom {
   text-align: center;
-  padding-top: 20px;
+}
+
+/* Logo Section */
+.footer-logo h3 {
+  font-size: 1.8rem;
+  letter-spacing: 3px;
+  color: #fff;
+  text-shadow: 2px 2px #ff00ff; /* Neon Pink Shadow */
+  margin-bottom: 0.5rem;
+}
+
+.footer-logo p {
+  color: #00fff2;
   font-size: 0.9rem;
-  color: #7f8c8d;
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+}
+
+/* Social Section */
+.footer-social h4 {
+  color: #ff00ff;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.footer-social p {
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+  opacity: 0.8;
+}
+
+.social-links a {
+  text-decoration: none;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  padding: 5px 10px;
+  border: 1px solid transparent;
+}
+
+.social-links a:hover {
+  background: #ff00ff;
+  color: #1a1a2e !important; /* Invert colors on hover */
+  box-shadow: 4px 4px 0px #00fff2;
+}
+
+.social-links span {
+    transition: color 0.3s ease;
+}
+
+.social-links a:hover span {
+    color: #1a1a2e !important;
+}
+
+/* Bottom Bar */
+.footer-bottom {
+  width: 100%;
+  margin-top: 2rem;
+}
+
+.footer-bottom p {
+  font-size: 0.75rem;
+  color: rgba(0, 255, 242, 0.6);
+  text-transform: uppercase;
 }

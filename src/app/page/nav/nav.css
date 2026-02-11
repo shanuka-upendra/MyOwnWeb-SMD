@@ -1,67 +1,105 @@
-/* Modern Background Gradient for the whole page */
-body {
-  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-  min-height: 100vh;
-  font-family: 'Segoe UI', Roboto, sans-serif;
-}
-
-.navbar {
+/* nav.component.css */
+.retro-navbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 15px 8%;
-  /* The Glass Effect */
-  background: rgba(44, 62, 80, 0.9);
-  backdrop-filter: blur(10px); 
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 1rem 2rem;
+  background-color: #1a1a2e; /* Deep dark blue */
+  border-bottom: 4px solid #ff00ff; /* Neon pink border */
+  font-family: 'Courier New', Courier, monospace;
+  box-shadow: 0px 5px 15px rgba(255, 0, 255, 0.3);
 }
 
-.logo {
-  font-size: 1.6rem;
-  font-weight: 800;
-  color: #fff;
-  letter-spacing: 1px;
+/* Import a sharp, bold monospace font */
+@import url('https://fonts.googleapis.com/css2?family=Major+Mono+Display&family=Share+Tech+Mono&display=swap');
+
+.retro-container {
+  background-color: #000; /* Deep black background makes it pop */
+  padding: 40px;
+  display: flex;
+  justify-content: center;
+}
+
+.retro-text {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 4;
+  font-weight: 900;
+  color: #00FF41; /* Highlight Green */
   text-transform: uppercase;
+  letter-spacing: 1px;
+  
+  /* Sharp highlight effect */
+  text-shadow: 
+    3px 3px 0px #003B00, /* Darker green offset for depth */
+    0 0 10px rgba(0, 255, 65, 0.5); /* Subtle outer glow */
+    
+  /* Makes the text look like it's on a bright screen */
+  filter: brightness(1.2) contrast(1.5);
 }
 
-.logo span {
-  color: #00d2ff; /* Neon Blue */
-  text-shadow: 0 0 10px rgba(0, 210, 255, 0.5);
+/* Optional: Adding a cursor blink effect for that terminal feel */
+.retro-text::after {
+  content: "_";
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.logo a {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #00fff2; /* Cyan */
+  text-decoration: none;
+  text-shadow: 2px 2px #ff00ff;
+  letter-spacing: 2px;
 }
 
 .nav-links {
-  display: flex;
   list-style: none;
-  gap: 30px;
+  display: flex;
+  gap: 2rem;
+  align-items: center;
 }
 
 .nav-links a {
-  color: #ecf0f1;
+  color: #fff;
   text-decoration: none;
-  font-weight: 500;
-  position: relative;
+  font-weight: bold;
   transition: all 0.3s ease;
 }
 
-/* Elegant Underline Hover Animation */
-.nav-links a::after {
-  content: '';
+.nav-links a:hover, .active {
+  color: #ff00ff;
+  text-shadow: 0 0 8px #ff00ff;
+  border-bottom: 2px solid #00fff2;
+}
+
+.retro-btn {
+  background: transparent;
+  color: #00fff2;
+  border: 2px solid #00fff2;
+  padding: 5px 15px;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: bold;
+  box-shadow: 3px 3px 0px #ff00ff;
+}
+
+.retro-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0px 0px 0px #ff00ff;
+}
+
+body::before {
+  content: " ";
+  display: block;
   position: absolute;
-  width: 0;
-  height: 2px;
-  bottom: -5px;
-  left: 0;
-  background-color: #00d2ff;
-  transition: width 0.3s ease;
-}
-
-.nav-links a:hover::after, .active::after {
-  width: 100%;
-}
-
-.nav-links a:hover {
-  color: #00d2ff;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), 
+              linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+  z-index: 9999;
+  pointer-events: none;
+  background-size: 100% 4px, 3px 100%;
 }
